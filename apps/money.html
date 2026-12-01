@@ -1290,7 +1290,7 @@ const eunNeun = w => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return w +
 function shopBg() {
   const shelf = (y) => `<div style="position:absolute;left:30px;right:30px;top:${y}px;height:14px;background:#b87a44;border-radius:6px"></div>`;
   const deco = shuffle(GOODS).slice(0, 14).map((g, i) => `<span class="deco" style="position:absolute;left:${60 + (i % 7) * 170}px;top:${i < 7 ? 160 : 232}px;font-size:46px;opacity:.75;line-height:1">${gi(GI_GOODS[g[0]], '66px', g[1])}</span>`).join('');
-  $('bg').innerHTML = `<div style="position:absolute;inset:92px 0 0 0;background:linear-gradient(#fef3c7,#fde68a)"></div>
+  $('bg').innerHTML = `<div style="position:absolute;top:92px;right:0;bottom:0;left:0;background:linear-gradient(#fef3c7,#fde68a)"></div>
     <div style="position:absolute;left:0;right:0;top:92px;height:46px;background:repeating-linear-gradient(90deg,#ef4444 0 60px,#fff 60px 120px);box-shadow:0 6px 8px #0002"></div>
     <div style="position:absolute;left:470px;top:98px;width:340px;height:52px;background:#7c2d12;color:#fde68a;border-radius:14px;border:4px solid #fde68a;font-size:34px;text-align:center;line-height:44px">${gi('money_015', '1.3em', '🏪')} 밤섬 가게</div>
     ${shelf(214)}${shelf(286)}<div style="opacity:.9">${deco}</div>
