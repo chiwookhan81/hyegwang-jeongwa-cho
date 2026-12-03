@@ -195,7 +195,7 @@ document.addEventListener('pointerup',function(e){if(C&&C.n.isConnected)off()},t
   .gb .mini svg { width: 100%; height: 100%; }
   .gb.avoid { background: #fff0f0; border: 4px dashed #f08a8a; border-radius: 24px; padding: 8px 8px 12px; width: 240px; }
   .gb.avoid .samples > div { position: relative; }
-  .gb.avoid .samples > div::after { content: ''; position: absolute; right: -2px; top: -6px; color: #e53935; font-size: 30px; -webkit-text-stroke: 2px #fff; paint-order: stroke fill; }
+  .gb.avoid .samples > div::after { content: ''; display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; background: center/contain no-repeat; position: absolute; right: -2px; top: -6px; color: #e53935; font-size: 30px; -webkit-text-stroke: 2px #fff; paint-order: stroke fill; }
   .gb.avoid .lbl { font-size: 26px; color: #d33; margin-top: 8px; }
   .howto { font-size: 24px; color: #5a7a9c; margin-top: 10px; }
   #intro-chr { right: -70px; top: -40px; width: 150px; }
@@ -1270,5 +1270,5 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
   if(document.body)go(); else document.addEventListener('DOMContentLoaded',go);
 })();
 </script>
-</body>
+<script>/* 1.5.0 CSS 꾸밈 글자(::before/::after)는 그림 장치가 못 바꿔 □로 보였어요 — 같은 그림을 배경으로 넣어요 */(function(){var L=[['.gb.avoid .samples > div::after','\ue000']];function go(n){var f=window.__EMI;if(!f){if(n<40)setTimeout(function(){go(n+1)},250);return}var t="";for(var i=0;i<L.length;i++){var im=f(L[i][1]);if(im)t+=L[i][0]+"{background-image:url(\""+im.src+"\")}"}var st=document.createElement("style");st.textContent=t;(document.head||document.documentElement).appendChild(st)}if(document.readyState==="loading")addEventListener("DOMContentLoaded",function(){go(0)});else go(0)})();</script></body>
 </html>

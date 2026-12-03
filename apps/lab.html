@@ -71,7 +71,7 @@ document.addEventListener('pointerup',function(e){if(C&&C.n.isConnected)off()},t
   .vrow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .vb { background: #fefce8; border: 3px solid #fde047; color: #713f12; font-size: 21px; padding: 8px 12px; border-radius: 16px; box-shadow: 0 4px 0 #facc15; flex: 1; min-width: 90px; }
   .vb.on { background: #f59e0b; border-color: #b45309; color: #fff; box-shadow: 0 4px 0 #b45309; }
-  .vb.done::after { content: ' '; color: #16a34a; }
+  .vb.done::after { content: ''; display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; background: center/contain no-repeat; margin-left: .25em; color: #16a34a; }
   .vb.on.done::after { color: #fff; }
   .vb:disabled { opacity: .45; cursor: default; }
   table.rec { width: 100%; border-collapse: collapse; font-size: 20px; text-align: center; margin-bottom: 8px; }
@@ -1289,7 +1289,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
   if(document.body)go(); else document.addEventListener('DOMContentLoaded',go);
 })();
 </script>
-</body>
+<script>/* 1.5.0 CSS 꾸밈 글자(::before/::after)는 그림 장치가 못 바꿔 □로 보였어요 — 같은 그림을 배경으로 넣어요 */(function(){var L=[['.vb.done::after','\ue021']];function go(n){var f=window.__EMI;if(!f){if(n<40)setTimeout(function(){go(n+1)},250);return}var t="";for(var i=0;i<L.length;i++){var im=f(L[i][1]);if(im)t+=L[i][0]+"{background-image:url(\""+im.src+"\")}"}var st=document.createElement("style");st.textContent=t;(document.head||document.documentElement).appendChild(st)}if(document.readyState==="loading")addEventListener("DOMContentLoaded",function(){go(0)});else go(0)})();</script></body>
 </html>
 
 </html>
