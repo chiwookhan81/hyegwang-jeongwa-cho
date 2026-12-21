@@ -678,7 +678,7 @@ async function solve(r) {
 }
 function provDone() {
   sfx('clear');
-  const t = regsOf(CP).length, st = MISS <= t * .15 ? 3 : MISS <= t * .5 ? 2 : 1; PSTAR[CP] = Math.max(PSTAR[CP] || 0, st); save();
+  const t = regsOf(CP).length, st = MISS <= t * .15 ? 3 : MISS <= t * .5 ? 2 : 1; PSTAR[CP] = Math.max(PSTAR[CP] || 0, st); try { if (window.parent !== window) window.parent.postMessage({ hub: 'star', app: 'bbgg', key: String(CP), n: st }, '*'); } catch (e) {}   /* 1.7.0 귀요미들 집 */ save();
   $('cl-map').innerHTML = mapSVG(provBB(CP), { prov: CP, mode: 'play' });
   $('cl-stars').innerText = ''.repeat(st) + ''.repeat(3 - st);
   $('cl-title').innerHTML = `${PN(CP)}<br>지도 완성!`;

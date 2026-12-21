@@ -1099,7 +1099,7 @@ function stageClear() {
   game.playing = false; sayToken++; clearTimeout(sayTimer); sayClear(); setPlayUI(false);   // 하던 말(마지막 빨래 이름)은 끊지 않아요
   game.items.forEach(o => { o.el.style.transition = 'opacity .4s'; o.el.style.opacity = 0; }); setTimeout(clearItems, 420);
   const stars = game.miss <= 1 ? 3 : game.miss <= 4 ? 2 : 1;
-  bestStars[game.lv] = Math.max(bestStars[game.lv] || 0, stars); store.set('stars', bestStars);
+  bestStars[game.lv] = Math.max(bestStars[game.lv] || 0, stars); try { if (window.parent !== window) window.parent.postMessage({ hub: 'star', app: 'laundry', key: String(game.lv), n: stars }, '*'); } catch (e) {}   /* 1.7.0 귀요미들 집 */ store.set('stars', bestStars);
   sndClear(); confetti();
   if (game.lv === LEVELS.length - 1) {
     $('ribbon2').innerHTML = ribbonSVG('빨래 나누기 대장!'); $('trophy2').innerHTML = trophySVG(); show('final');

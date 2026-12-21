@@ -938,7 +938,7 @@ function startLevel(n) {
 function levelClear() {
   ROUNDLOCK = true; sfx('clear');
   const st = MISS <= 1 ? 3 : MISS <= 4 ? 2 : 1;
-  STARS[LV] = Math.max(STARS[LV] || 0, st); try { localStorage.setItem('money-stars-v2', JSON.stringify(STARS)); } catch (e) {}
+  STARS[LV] = Math.max(STARS[LV] || 0, st); try { if (window.parent !== window) window.parent.postMessage({ hub: 'star', app: 'money', key: String(LV), n: st }, '*'); } catch (e) {}   /* 1.7.0 귀요미들 집 */ try { localStorage.setItem('money-stars-v2', JSON.stringify(STARS)); } catch (e) {}
   autoNext(() => {   // 칭찬·돈 이름 말이 다 끝나고 2초 쉰 뒤에 결과 화면
     $('cl-stars').innerText = ''.repeat(st) + ''.repeat(3 - st);
     $('cl-title').innerText = pick(['참 잘했어요!', '최고예요!', '멋져요!']);

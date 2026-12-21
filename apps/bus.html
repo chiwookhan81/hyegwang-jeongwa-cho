@@ -752,7 +752,7 @@ function startLevel(tp, lv) {
 function levelClear() {
   sfx('clear');
   const st = MISS <= 1 ? 3 : MISS <= 4 ? 2 : 1, key = TP + '-' + LVL;
-  STARS[key] = Math.max(STARS[key] || 0, st); try { localStorage.setItem('bus-stars-v2', JSON.stringify(STARS)); } catch (e) {}
+  STARS[key] = Math.max(STARS[key] || 0, st); try { if (window.parent !== window) window.parent.postMessage({ hub: 'star', app: 'bus', key: String(key), n: st }, '*'); } catch (e) {}   /* 1.7.0 귀요미들 집 */ try { localStorage.setItem('bus-stars-v2', JSON.stringify(STARS)); } catch (e) {}
   $('cl-stars').innerText = ''.repeat(st) + ''.repeat(3 - st);
   $('cl-title').innerText = pick(['참 잘했어요!', '최고예요!', '멋져요!']);
   $('cl-sub').innerText = `${TOPICS[TP].t} ${LVL}단계(${LV_NAME[LVL - 1]}) 성공!` + (MISS ? ` (다시 해 본 횟수 ${MISS}번)` : ' 한 번도 안 틀렸어요!');

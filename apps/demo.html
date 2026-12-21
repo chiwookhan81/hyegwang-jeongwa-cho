@@ -557,7 +557,7 @@ function showDiff(k, fresh) {
   say(`${fresh ? '찾았어요! ' : ''}<b>${d.t}</b>`, pick(['wol', 'hami']), (fresh ? ['찾았어요'] : []).concat([d.t, d.e]));
 }
 function clear() {
-  const S = SCENES[CUR], st = MISS <= 2 ? 3 : MISS <= 6 ? 2 : 1; STARS[S.id] = Math.max(STARS[S.id] || 0, st); save(); sfx('clear');
+  const S = SCENES[CUR], st = MISS <= 2 ? 3 : MISS <= 6 ? 2 : 1; STARS[S.id] = Math.max(STARS[S.id] || 0, st); try { if (window.parent !== window) window.parent.postMessage({ hub: 'star', app: 'demo', key: String(S.id), n: st }, '*'); } catch (e) {}   /* 1.7.0 귀요미들 집 */ save(); sfx('clear');
   $('cl-stars').innerText = ''.repeat(st) + ''.repeat(3 - st);
   $('cl-title').innerHTML = `${sIcon(S, '1.6em')} ${S.name} – 모두 찾았어요!`;
   $('cl-list').innerHTML = S.diffs.map(d => `<div> ${tagH(d.tag)} ${d.e}</div>`).join('');
