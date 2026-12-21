@@ -86,7 +86,7 @@ button{font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="ver">버전 1.7.3</div>
+<div id="ver">버전 1.7.6</div>
 
 <!-- 첫 화면 -->
 <div id="home" class="scr on">
@@ -142,7 +142,7 @@ button{font-family:inherit;cursor:pointer}
 <script>
 (function(){
 'use strict';
-var VERSION='1.7.3';
+var VERSION='1.7.6';
 function $(id){return document.getElementById(id);}
 
 /* ---------- 설정 ---------- */
@@ -787,9 +787,27 @@ Gonu.prototype.score=function(own,p,depth,first){
  var best=-1e9; for(var k=0;k<L.length;k++){ var o=own.slice(); o[L[k][1]]=p; o[L[k][0]]=-1; var v=-K.score(o,1-p,depth-1,false); if(v>best)best=v; }
  return best;
 };
+/* 1.7.4 우물고누: 판이 작아 나올 수 있는 모든 국면(103개 — 말 자리·차례·두 사람이 방금 둔 수)의 승패를 미리 풀어 둠.
+   값: 표에 없으면 비김, 양수 = 둘 차례인 쪽이 이김(작을수록 빨리), 음수 = 둘 차례인 쪽이 짐. 풀이: 소스\작업원본 안 우물고누풀이.py */
+var UMUL_T={"10.1012440":-1,"011.013441":-1,"011.013001":-1,"01.0101021":-1,"0110.01041":2,"100.100130":-1,"100.104134":-1,"0110.14001":2,"10.1012110":-1,"1001.14110":2,".110001401":2,"1.01000410":2,"0.10111004":2,".001110114":2,"01.0104024":-1,"1001.00140":2};
+function umulKey(own,p,l0,l1){ var s=''; for(var i=0;i<own.length;i++)s+=own[i]<0?'.':own[i]; var mk=function(m){ return m?''+m[0]+m[1]:'x'; }; return s+p+mk(l0)+mk(l1); }
+/* 1~4단계는 정해진 확률로 '지는 수(가장 좋은 수보다 못한 수)'를 고름 — 사람이 바르게 받아치면 이길 수 있음. 5단계는 절대 안 고름 (1.7.5: 1단계도 표를 씀, 지는 수가 있으면 늘 고름) */
+var UMUL_SLIP={1:1,2:0.35,3:0.15};   /* 1.7.6 우물고누는 세 단계: 사람이 바르게 두면 이기는 판 1단계 약 40%·2단계 20%·3단계 10% (1만 판 흉내) */
+Gonu.prototype.umulPick=function(L,lv){
+ var K=this, R=L.map(function(m){ var o=K.own.slice(); o[m[1]]=1; o[m[0]]=-1; var v=UMUL_T[umulKey(o,0,K.last[0],m)]; v=v===undefined?0:v;
+   return {m:m, rank:v<0?2:v===0?1:0, d:Math.abs(v)}; });
+ var top=Math.max.apply(null,R.map(function(r){return r.rank;}));
+ var good=R.filter(function(r){return r.rank===top;}), bad=R.filter(function(r){return r.rank<top;});
+ if(bad.length&&Math.random()<(UMUL_SLIP[lv]||0))return bad[Math.floor(Math.random()*bad.length)].m;
+ if(top===2){ var dm=Math.min.apply(null,good.map(function(r){return r.d;})); good=good.filter(function(r){return r.d===dm;}); }   // 이기는 길은 가장 빨리
+ else if(top===0){ var dx=Math.max.apply(null,good.map(function(r){return r.d;})); good=good.filter(function(r){return r.d===dx;}); } // 지는 판이면 가장 오래 버팀
+ return good[Math.floor(Math.random()*good.length)].m;
+};
 Gonu.prototype.cpuMove=function(){
  var K=this, L=K.legalNow(), lv=SETUP.lv||3, D=[0,0,1,2,4,6][lv], pick;
- if(lv===1||(lv===2&&Math.random()<0.5)||D===0){ pick=L[Math.floor(Math.random()*L.length)]; }
+ if(K.state!=='aim'||K.p!==1||!L.length)return;
+ if(K.var==='umul'){ pick=K.umulPick(L,lv); }
+ else if(lv===1||(lv===2&&Math.random()<0.5)||D===0){ pick=L[Math.floor(Math.random()*L.length)]; }
  else { var best=-1e9,cand=[]; L.forEach(function(m){ var o=K.own.slice(); o[m[1]]=1; o[m[0]]=-1; var v=-K.score(o,0,D-1,false)+Math.random()*0.5; if(v>best+0.6){best=v;cand=[m];} else if(Math.abs(v-best)<=0.6)cand.push(m); });
   pick=cand[Math.floor(Math.random()*cand.length)]; }
  K.sel=pick[0]; setTimeout(function(){ if(G===K)K.go(pick[0],pick[1]); },500);
@@ -859,7 +877,10 @@ function stepMode(){ STEP='mode'; $('whoTtl').textContent='누구와 할까요?'
  $('who2').onclick=function(){ SETUP.cpu=false; stepFriend(); }; say('컴퓨터와 할까요, 친구와 할까요?'); }
 function stepFriend(){ STEP='friend'; $('whoTtl').textContent='친구는 누구로 할까요?'; chBtns(SETUP.chars[0],function(i){ SETUP.chars[1]=i; pop('popWho',false); begin(pendingKind); }); say('친구는 누구로 할까요?'); }
 var LVN=['','아주 쉬움','쉬움','보통','어려움','아주 어려움'];
-function stepLv(){ STEP='lv'; $('whoTtl').textContent='컴퓨터는 몇 단계로 할까요?'; var h=''; for(var l=1;l<=5;l++){ var d=''; for(var k=1;k<=5;k++)d+='<i'+(k<=l?' class="on"':'')+'></i>'; var ari5=l===5&&SETUP.chars[0]!==1; h+='<button class="lvb" data-l="'+l+'">'+d+(ari5?'<img src="'+CH[1].img+'" alt="" style="width:34px;height:34px;border-radius:50%;vertical-align:middle;margin-left:6px">':'')+'<span>'+l+'단계 '+(ari5?'아리':LVN[l])+'</span></button>'; } $('whoBody').innerHTML=h;
+function stepLv(){ STEP='lv'; $('whoTtl').textContent='컴퓨터는 몇 단계로 할까요?'; var h='';
+ /* 1.7.6 우물고누는 세 단계만(쉬움·보통·어려움) — 옛 2·5단계는 뺌 */
+ var um=pendingKind==='gonu'&&SETUP.gv==='umul', N=um?3:5, NM=um?['','쉬움','보통','어려움']:LVN;
+ for(var l=1;l<=N;l++){ var d=''; for(var k=1;k<=N;k++)d+='<i'+(k<=l?' class="on"':'')+'></i>'; var ari5=!um&&l===5&&SETUP.chars[0]!==1; h+='<button class="lvb" data-l="'+l+'">'+d+(ari5?'<img src="'+CH[1].img+'" alt="" style="width:34px;height:34px;border-radius:50%;vertical-align:middle;margin-left:6px">':'')+'<span>'+l+'단계 '+(ari5?'아리':NM[l])+'</span></button>'; } $('whoBody').innerHTML=h;
  var b=$('whoBody').querySelectorAll('.lvb'); for(var i=0;i<b.length;i++){ b[i].onclick=function(){ SETUP.lv=+this.getAttribute('data-l'); SETUP.chars[1]=cpuChar(SETUP.lv); pop('popWho',false); begin(pendingKind); }; } say('컴퓨터는 몇 단계로 할까요?'); }
 /* 컴퓨터 상대: 5단계는 늘 아리(가장 잘함), 1~4단계는 월이·대롱이 가운데 아무나 */
 function cpuChar(lv){ if(lv>=5&&SETUP.chars[0]!==1)return 1; var o=[0,2].filter(function(i){return i!==SETUP.chars[0];}); return o[Math.floor(Math.random()*o.length)]; }

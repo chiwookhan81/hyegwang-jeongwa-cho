@@ -213,6 +213,19 @@ document.addEventListener('pointerup',function(e){if(C&&C.n.isConnected)off()},t
 
 /* 1.6.0: 바뀐 점 단추와 창 */
 #verst { pointer-events: auto; }
+/* 1.7.1 의견·별점 */
+#rvb { font-family: inherit; font-size: 1em; margin-left: 6px; padding: 2px 10px; border-radius: 10px; border: 2px solid #b45309; background: #fff; color: #b45309; font-weight: 700; cursor: pointer; position: relative; }
+#rvb.spark { animation: rvspark 1.6s ease-in-out infinite; }
+@keyframes rvspark { 0%, 100% { box-shadow: 0 0 0 0 rgba(251,191,36,0); } 50% { box-shadow: 0 0 0 4px rgba(251,191,36,.55), 0 0 12px 2px rgba(251,191,36,.6); } }
+#rvgate { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 10000; background: rgba(40,30,50,.6); display: flex; align-items: center; justify-content: center; }
+#rvgate.hidden { display: none; }
+#rvgate .rvbox { background: #fffaf3; border-radius: 26px; padding: 22px 26px; width: 520px; max-width: 92vw; box-sizing: border-box; text-align: center; color: #3f3350; }
+#rvgate .rvt { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+#rvgate .rvs { font-size: 17px; margin-bottom: 10px; word-break: keep-all; }
+#rvq { font-size: 40px; font-weight: 900; margin: 8px 0 14px; }
+#rva { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+#rva button { font-family: inherit; font-size: 30px; font-weight: 900; min-width: 86px; padding: 10px 14px; border-radius: 18px; border: 3px solid #f0a6bd; background: #fff; color: #c2185b; cursor: pointer; }
+#rvno { font-family: inherit; margin-top: 16px; font-size: 20px; padding: 8px 26px; border-radius: 16px; border: 3px solid #c9bcd6; background: #fff; cursor: pointer; }
 #chgb { font-family: inherit; font-size: 1em; margin-left: 6px; padding: 2px 10px; border-radius: 10px; border: 2px solid #0f766e; background: #fff; color: #0f766e; font-weight: 700; cursor: pointer; }
 #notesbox { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9999; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
 #notesbox.hidden { display: none; }
@@ -281,7 +294,7 @@ document.addEventListener('pointerup',function(e){if(C&&C.n.isConnected)off()},t
     <button class="go" onclick="startTap(event)" aria-label="시작하기"></button>
   </div>
   <button id="introst" style="display:none" onclick="event.stopPropagation();showIntro(true)"> 캐릭터 소개 영상</button>
-  <div id="verst">버전 1.7.0 <button id="chgb" onclick="event.stopPropagation();showNotes()">바뀐 점</button></div>
+  <div id="verst">버전 1.7.1 <button id="chgb" onclick="event.stopPropagation();showNotes()">바뀐 점</button><button id="rvb" onclick="event.stopPropagation();rvOpen()">의견·별점 남기기</button></div>
 
   <div id="tapmus" class="hidden"> 화면을 누르면 음악이 나와요</div>
 </section>
@@ -1064,7 +1077,7 @@ try { var gd = document.getElementById("guide"); if (gd && !gd.classList.contain
 </script>
 <script>/* 1.5.0 CSS 꾸밈 글자(::before/::after)는 그림 장치가 못 바꿔 □로 보였어요 — 같은 그림을 배경으로 넣어요 */(function(){var L=[['.hero::before, .hero::after','\ue0a7']];function go(n){var f=window.__EMI;if(!f){if(n<40)setTimeout(function(){go(n+1)},250);return}var t="";for(var i=0;i<L.length;i++){var im=f(L[i][1]);if(im)t+=L[i][0]+"{background-image:url(\""+im.src+"\")}"}var st=document.createElement("style");st.textContent=t;(document.head||document.documentElement).appendChild(st)}if(document.readyState==="loading")addEventListener("DOMContentLoaded",function(){go(0)});else go(0)})();</script><div id="notesbox" class="hidden" onclick="event.stopPropagation();if(event.target===this)hideNotes()"><div class="nb"><div class="nh"><b>바뀐 점</b><button class="btn2" onclick="hideNotes()" aria-label="닫기">닫기</button></div><pre id="notestx"></pre></div></div>
 <script>/* 1.6.0: 바뀐 점 — 패치마다 notes.txt와 같게 */
-var NOTES_TXT = "초등 초승달 전과 1.7.0 으로 바뀌었어요.\n\n[1.7.0] 12월 21일\n- 새 앱 「밤섬놀이마당」: 땅따먹기·알까기·구슬치기·딱지치기·고누(우물고누·호박고누)를 컴퓨터(1~5단계)나 친구와 해요. 끌기나 누르기로 해요.\n- 첫 화면: 앱이 20개가 되었어요.\n- 새 기능 「귀요미들 집」: 앱에서 받은 별을 모아 월이·아리·대롱이의 집을 지어요. 대나무 숲에서 시작해 초가집·기와집을 거쳐 월궁까지 30단계예요. 이름 고르는 화면에서 집과 다음 단계를 볼 수 있어요. 지금까지 받은 별도 셈에 들어가요.\n\n[1.6.0] 12월 21일\n- 첫 화면: 버전 글자 옆 '바뀐 점'을 누르면 바뀐 내용을 볼 수 있어요.\n- 첫 화면: 시작 음악을 「다 괜찮아」 연주곡으로 바꾸고, 사용 설명에 음악 출처를 적었어요.\n- 우리의 소리를 찾아서: 바이올린·비올라·첼로·콘트라베이스·현악 합주·하프·클래식 기타·고토 소리를 진짜 녹음으로 바꿨어요. 통기타·밴조·시타르·샤미센·전기 기타·전기 베이스는 진짜 녹음을 대표 소리로 들려주고, 「진짜 소리 듣기」 칸을 넣었어요.\n- 월궁탑: 글과 맞지 않던 그림 12개를 바로잡았어요.\n\n[1.5.1] 12월 7일\n- 첫 화면: 시작 음악을 새 곡 「다 괜찮아」로 바꿨어요.\n- 월궁탑: 테이프·클램프처럼 끌어 옮기는 물체를 더 쉽게 잡아요. 물체 그림 어디를 눌러도 잡혀요.\n\n[1.5.0] 12월 3일\n- 칠판 목소리: 한국어 목소리가 안 나오면 '목소리 받기' 창이 떠요. 단추를 누르면 받는 화면이 바로 열리고, 돌아오면 소리를 시험해 봐요. (플레이스토어에서 앱을 업데이트하면 돼요)\n- 월궁탑: 동그라미 자르기에서 가위를 거꾸로 돌리면 잘리지 않아요.\n- 월궁탑: 풀칠하다 점선 밖에 묻어도 처음부터 다시 하지 않고, 칠한 데서 이어서 해요.\n- 월아산 실험실·하늘에서 세탁물이 내리면·첫 화면: 네모(□)로 깨져 보이던 그림을 바로잡았어요.\n- 첫 화면: 버전 옆의 엔진·준비 시간 표시를 뺐어요.\n";
+var NOTES_TXT = "초등 초승달 전과 1.7.1 으로 바뀌었어요.\n\n[1.7.1] 12월 21일\n- 첫 화면: '바뀐 점' 옆 「의견·별점 남기기」를 누르면 어른이 셈 문제를 푼 뒤 구글 플레이에서 의견을 남길 수 있어요.\n- 밤섬놀이마당: 우물고누 컴퓨터는 쉬움·보통·어려움 세 단계예요. 모든 판을 미리 풀어 두었고, 가끔 실수하니 바르게 받아치면 이길 수 있어요.\n\n[1.7.0] 12월 21일\n- 새 앱 「밤섬놀이마당」: 땅따먹기·알까기·구슬치기·딱지치기·고누(우물고누·호박고누)를 컴퓨터(1~5단계)나 친구와 해요. 끌기나 누르기로 해요.\n- 첫 화면: 앱이 20개가 되었어요.\n- 새 기능 「귀요미들 집」: 앱에서 받은 별을 모아 월이·아리·대롱이의 집을 지어요. 대나무 숲에서 시작해 초가집·기와집을 거쳐 월궁까지 30단계예요. 이름 고르는 화면에서 집과 다음 단계를 볼 수 있어요. 지금까지 받은 별도 셈에 들어가요.\n\n[1.6.0] 12월 21일\n- 첫 화면: 버전 글자 옆 '바뀐 점'을 누르면 바뀐 내용을 볼 수 있어요.\n- 첫 화면: 시작 음악을 「다 괜찮아」 연주곡으로 바꾸고, 사용 설명에 음악 출처를 적었어요.\n- 우리의 소리를 찾아서: 바이올린·비올라·첼로·콘트라베이스·현악 합주·하프·클래식 기타·고토 소리를 진짜 녹음으로 바꿨어요. 통기타·밴조·시타르·샤미센·전기 기타·전기 베이스는 진짜 녹음을 대표 소리로 들려주고, 「진짜 소리 듣기」 칸을 넣었어요.\n- 월궁탑: 글과 맞지 않던 그림 12개를 바로잡았어요.\n\n[1.5.1] 12월 7일\n- 첫 화면: 시작 음악을 새 곡 「다 괜찮아」로 바꿨어요.\n- 월궁탑: 테이프·클램프처럼 끌어 옮기는 물체를 더 쉽게 잡아요. 물체 그림 어디를 눌러도 잡혀요.\n\n[1.5.0] 12월 3일\n- 칠판 목소리: 한국어 목소리가 안 나오면 '목소리 받기' 창이 떠요. 단추를 누르면 받는 화면이 바로 열리고, 돌아오면 소리를 시험해 봐요. (플레이스토어에서 앱을 업데이트하면 돼요)\n- 월궁탑: 동그라미 자르기에서 가위를 거꾸로 돌리면 잘리지 않아요.\n- 월궁탑: 풀칠하다 점선 밖에 묻어도 처음부터 다시 하지 않고, 칠한 데서 이어서 해요.\n- 월아산 실험실·하늘에서 세탁물이 내리면·첫 화면: 네모(□)로 깨져 보이던 그림을 바로잡았어요.\n- 첫 화면: 버전 옆의 엔진·준비 시간 표시를 뺐어요.\n";
 function showNotes() { document.getElementById('notestx').textContent = NOTES_TXT; document.getElementById('notesbox').classList.remove('hidden'); }
 function hideNotes() { document.getElementById('notesbox').classList.add('hidden'); }
 </script>
@@ -1152,6 +1165,38 @@ function gwiDraw() {
 { const __sw = showWho; showWho = async function () { const r = await __sw.apply(this, arguments); try { gwiDraw(); } catch (e) {} return r; }; }
 // 첫 화면이 이미 이름 고르기면 바로 그려요 (이 장치는 맨 뒤에 읽혀요)
 try { var gwW = document.getElementById('who'); if (gwW && !gwW.classList.contains('hidden')) gwiDraw(); } catch (e) {}
+</script>
+<div id="rvgate" class="hidden" onclick="if(event.target===this)rvClose()"><div class="rvbox">
+<div class="rvt">어른이 풀어 주세요</div>
+<div class="rvs">의견·별점은 앱 밖(구글 플레이)으로 나가요. 선생님이나 보호자가 답을 골라 주세요.</div>
+<div id="rvq"></div><div id="rva"></div>
+<button id="rvno" onclick="rvClose()">닫기</button>
+</div></div>
+<script>
+/* 1.7.1 의견·별점 남기기 — 어른 셈 문제를 푼 뒤 이 앱의 구글 플레이 화면으로 가요. 실행 10번째부터는 단추만 살짝 반짝여요(누르면 꺼져요). */
+var RV_URL = 'https://play.google.com/store/apps/details?id=io.github.chiwookhan81.hyegwangjeongwacho';
+function rvLS(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+(function () {
+  var n = (parseInt(rvLS('rv-runs'), 10) || 0) + 1; rvLS('rv-runs', String(n));
+  var b = document.getElementById('rvb'); if (b && n >= 10 && !rvLS('rv-off')) b.classList.add('spark');
+})();
+function rvAsk() {
+  var a = 6 + Math.floor(Math.random() * 4), b = 5 + Math.floor(Math.random() * 5), ans = a + b, opts = [ans];
+  while (opts.length < 4) { var x = ans + Math.floor(Math.random() * 9) - 4; if (x > 0 && opts.indexOf(x) < 0) opts.push(x); }
+  opts.sort(function () { return Math.random() - 0.5; });
+  document.getElementById('rvq').textContent = a + ' + ' + b + ' = ?';
+  var box = document.getElementById('rva'); box.innerHTML = '';
+  opts.forEach(function (v) {
+    var bt = document.createElement('button'); bt.textContent = v;
+    bt.onclick = function () { if (v === ans) { rvClose(); var l = document.createElement('a'); l.href = RV_URL; l.target = '_blank'; l.rel = 'noopener'; document.body.appendChild(l); l.click(); l.remove(); } else rvAsk(); };
+    box.appendChild(bt);
+  });
+}
+function rvOpen() {
+  rvLS('rv-off', '1'); var b = document.getElementById('rvb'); if (b) b.classList.remove('spark');
+  rvAsk(); document.getElementById('rvgate').classList.remove('hidden');
+}
+function rvClose() { document.getElementById('rvgate').classList.add('hidden'); }
 </script>
 </body>
 </html>
