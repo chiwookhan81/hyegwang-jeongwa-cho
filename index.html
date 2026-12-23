@@ -233,23 +233,35 @@ document.addEventListener('pointerup',function(e){if(C&&C.n.isConnected)off()},t
 #notesbox .nh { display: flex; align-items: center; gap: 10px; }
 #notesbox .nh b { flex: 1; font-size: 24px; color: #1e3a5f; }
 #notesbox pre { white-space: pre-wrap; word-break: keep-all; font-family: inherit; font-size: 18px; line-height: 1.6; color: #334155; margin: 10px 0 0; }
-/* 1.7.0 귀요미들 집 */
-.gwi { max-width: 720px; margin: 16px auto 0; background: #fff; border-radius: 26px; border: 5px solid #c4b5fd; box-shadow: 0 6px 0 #a78bfa; padding: 14px; text-align: left; }
-.gwi-h { font-size: 26px; color: var(--navy); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; align-items: baseline; }
-.gwi-h span { font-size: 20px; color: #b45309; }
-.gwi-row { display: flex; gap: 12px; margin-top: 10px; }
-.gwi-f { flex: 1 1 0; margin: 0; min-width: 0; }
-.gwi-pic { position: relative; border-radius: 18px; overflow: hidden; padding-top: 100%; background: #1e1b4b; }
+/* 1.7.2 귀요미들 집 — 이름 칸 위, 작게 한 줄(지금 집 · 다음 집 · 글) */
+.gwi { max-width: 760px; margin: 10px auto 0; background: #fff; border-radius: 22px; border: 4px solid #c4b5fd; box-shadow: 0 5px 0 #a78bfa; padding: 10px 12px; text-align: left; display: flex; gap: 12px; align-items: center; }
+.gwi-f { flex: 0 0 118px; margin: 0; }
+.gwi-pic { position: relative; border-radius: 14px; overflow: hidden; padding-top: 100%; background: #1e1b4b; }
 .gwi-pic img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.gwi-next .gwi-pic img { filter: blur(5px) grayscale(.35) brightness(.85); transform: scale(1.08); }
+.gwi-next .gwi-pic img { filter: blur(4px) grayscale(.35) brightness(.85); transform: scale(1.08); }
 .gwi-lock { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; }
-.gwi-lock svg { background: #fff8; border-radius: 50%; padding: 8px; }
-.gwi figcaption { font-size: 18px; text-align: center; margin-top: 6px; color: #4a3428; line-height: 1.3; word-break: keep-all; }
-.gwi figcaption small { font-size: 15px; color: #7c6f64; }
-.gwi-done { display: flex; align-items: center; justify-content: center; border-radius: 18px; background: #fef3c7; }
-.gwi-bar { height: 14px; background: #ede9fe; border-radius: 99px; overflow: hidden; margin-top: 10px; }
+.gwi-lock svg { width: 38px; height: 38px; background: rgba(255,255,255,.55); border-radius: 50%; padding: 6px; }
+.gwi-done { display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #fef3c7; font-size: 15px; text-align: center; padding: 8px; }
+.gwi-i { flex: 1 1 auto; min-width: 0; }
+.gwi-h { font-size: 23px; color: var(--navy); line-height: 1.25; word-break: keep-all; }
+.gwi-st { font-size: 19px; color: #4a3428; margin-top: 2px; word-break: keep-all; }
+.gwi-st b { color: #7c3aed; }
+.gwi-bar { height: 12px; background: #ede9fe; border-radius: 99px; overflow: hidden; margin-top: 8px; }
 .gwi-bar i { display: block; height: 100%; background: linear-gradient(90deg, #fbbf24, #f59e0b); }
-.gwi-s { font-size: 15px; color: #6b7280; margin-top: 6px; word-break: keep-all; }
+.gwi-nx { font-size: 17px; color: #6b5b4f; margin-top: 6px; word-break: keep-all; }
+.gwi-nx b { color: #b45309; }
+@media (max-width: 560px) {
+  .gwi { flex-wrap: wrap; gap: 8px; padding: 8px; }
+  .gwi-f { flex: 0 0 calc(50% - 4px); }
+  .gwi-i { flex: 1 1 100%; }
+  .gwi-h { font-size: 19px; } .gwi-st { font-size: 16px; } .gwi-nx { font-size: 14px; }
+}
+/* 이름 고르기 화면이 칠판 한 화면에 들어오게 */
+#who .box { margin-top: 4px; }
+#who .tcard { padding: 12px 16px; }
+#who .chars img { height: 72px; } #who .chars img:nth-child(2) { height: 80px; }
+#who.gwi-on .chars { display: none; }   /* 집 그림에 귀요미 셋이 다 있어 위 캐릭터는 숨김 */
+@media (max-width: 560px) { .gwi { justify-content: center; } .gwi-f { flex: 0 0 120px; } }
 #gwicheer { position: fixed; left: 50%; top: 14px; transform: translate(-50%, -160%); z-index: 9500; display: flex; gap: 12px; align-items: center; background: #fff; border: 4px solid #fbbf24; border-radius: 22px; padding: 8px 18px 8px 8px; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: transform .45s; width: 440px; max-width: 92vw; box-sizing: border-box; }
 #gwicheer.on { transform: translate(-50%, 0); }
 #gwicheer img { width: 84px; height: 84px; border-radius: 14px; object-fit: cover; }
@@ -294,7 +306,7 @@ document.addEventListener('pointerup',function(e){if(C&&C.n.isConnected)off()},t
     <button class="go" onclick="startTap(event)" aria-label="시작하기"></button>
   </div>
   <button id="introst" style="display:none" onclick="event.stopPropagation();showIntro(true)"> 캐릭터 소개 영상</button>
-  <div id="verst">버전 1.7.1 <button id="chgb" onclick="event.stopPropagation();showNotes()">바뀐 점</button><button id="rvb" onclick="event.stopPropagation();rvOpen()">의견·별점 남기기</button></div>
+  <div id="verst">버전 1.7.2 <button id="chgb" onclick="event.stopPropagation();showNotes()">바뀐 점</button><button id="rvb" onclick="event.stopPropagation();rvOpen()">의견·별점 남기기</button></div>
 
   <div id="tapmus" class="hidden"> 화면을 누르면 음악이 나와요</div>
 </section>
@@ -309,14 +321,14 @@ document.addEventListener('pointerup',function(e){if(C&&C.n.isConnected)off()},t
   <div class="box">
     <div class="chars"><img data-char="wol" alt="월이"><img data-char="hami" alt="대롱이"><img data-char="ari" alt="아리"></div>
     <div class="title" style="margin-top:6px"> 초등 초승달 전과</div>
-    <div class="tcard" style="margin-top:16px">
+    <div id="gwi" class="gwi" style="display:none"></div>
+    <div class="tcard" style="margin-top:12px">
       <div style="font-size:34px;color:var(--navy)"> 누구예요?</div>
       <div class="small" id="who-msg">이름을 골라요</div>
       <div class="names" id="names"></div>
       <div style="display:flex;gap:8px"><input class="in" id="new-name" placeholder="이름이 없으면 여기에 써요"><button class="nbtn" style="font-size:22px;padding:8px 18px" onclick="addName()">확인</button></div>
       <button class="nbtn" style="margin-top:12px;width:100%;font-size:22px;padding:10px;background:#fef9c3;border-color:#facc15;color:#713f12" onclick="choose('친구')"> 이름 없이 시작해요</button>
     </div>
-    <div id="gwi" class="gwi" style="display:none"></div>
   </div>
 </section>
 
@@ -523,7 +535,7 @@ const APPS = [
       .map(([t, e, n]) => ({ t, e, n, rows: [{ no: '1', name: `${e} ${t}`, sub: n, kind: 'info' }] })) },
   { id: 'folk', file: '밤섬놀이마당.html', e: '', t: '밤섬놀이마당', c: '#b45309', desc: '땅따먹기·알까기·구슬치기·딱지치기·고누를 컴퓨터나 친구와 해요', keys: [], unit: '놀이', info: true,
     details: [['땅따먹기', '', '돌을 튕겨 세 번 안에 내 땅으로 돌아오면 땅이 넓어져요 · 시작 자리를 골라요'], ['알까기', '', '내 돌을 튕겨 상대 돌을 바둑판 밖으로 쳐 내요'], ['구슬치기', '', '내 구슬을 튕겨 동그라미 안 구슬을 밖으로 쳐 내 가져요'], ['딱지치기', '', '방향과 힘을 정해 내 딱지를 던져 상대 딱지를 넘겨요'], ['고누', '', '우물고누·호박고누 · 말을 옮겨 상대 말을 가둬요']]
-      .map(([t, e, n]) => ({ t, e, n, rows: [{ no: '1', name: `${e} ${t}`, sub: n + ' · 컴퓨터(1~5단계)나 친구와 · 끌기나 누르기로 해요', kind: 'info' }] })) }
+      .map(([t, e, n]) => ({ t, e, n, rows: [{ no: '1', name: `${e} ${t}`, sub: n + ' · 컴퓨터(' + (t === '고누' ? '우물고누 1~3단계·호박고누 1~5단계' : '1~5단계') + ')나 친구와 · 끌기나 누르기로 해요', kind: 'info' }] })) }
 ];
 
 // ===================== 그림 아이콘 (Gemini) — 데이터의 이모지(e)는 그대로, 그리는 곳에서만 그림으로 =====================
@@ -1000,7 +1012,7 @@ const IDX={};EK.forEach((k,i)=>IDX[k]=i);
 const LEG=window.__EMLEG||[];LEG.forEach((k,j)=>{const i=IDX[k];if(i!==undefined)IDX[String.fromCharCode(0xF000+j)]=i});
 const PU=/[-]/,PUG=/[-]/g;
 const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,TITLE:1,OPTION:1};
-const st=document.createElement('style');st.textContent='.emi{display:inline-block;width:1.15em;height:1.15em;line-height:1.15em;vertical-align:-0.2em;background:center/contain no-repeat;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;overflow:hidden;text-align:center;white-space:nowrap}';
+const st=document.createElement('style');st.textContent='.emi{display:inline-block;width:1.15em;height:1.15em;line-height:1.15em;vertical-align:-0.2em;background:center/contain no-repeat;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;-webkit-text-stroke:0!important;text-indent:200%;overflow:hidden;text-align:center;white-space:nowrap}';
 (document.head||document.documentElement).appendChild(st);
 const ON={};
 function rule(i){if(ON[i])return;ON[i]=1;const r='.emi.e'+i+'{background-image:url(data:image/webp;base64,'+EB[i]+')}';try{st.sheet.insertRule(r,st.sheet.cssRules.length)}catch(e){st.appendChild(document.createTextNode(r))}}
@@ -1077,7 +1089,7 @@ try { var gd = document.getElementById("guide"); if (gd && !gd.classList.contain
 </script>
 <script>/* 1.5.0 CSS 꾸밈 글자(::before/::after)는 그림 장치가 못 바꿔 □로 보였어요 — 같은 그림을 배경으로 넣어요 */(function(){var L=[['.hero::before, .hero::after','\ue0a7']];function go(n){var f=window.__EMI;if(!f){if(n<40)setTimeout(function(){go(n+1)},250);return}var t="";for(var i=0;i<L.length;i++){var im=f(L[i][1]);if(im)t+=L[i][0]+"{background-image:url(\""+im.src+"\")}"}var st=document.createElement("style");st.textContent=t;(document.head||document.documentElement).appendChild(st)}if(document.readyState==="loading")addEventListener("DOMContentLoaded",function(){go(0)});else go(0)})();</script><div id="notesbox" class="hidden" onclick="event.stopPropagation();if(event.target===this)hideNotes()"><div class="nb"><div class="nh"><b>바뀐 점</b><button class="btn2" onclick="hideNotes()" aria-label="닫기">닫기</button></div><pre id="notestx"></pre></div></div>
 <script>/* 1.6.0: 바뀐 점 — 패치마다 notes.txt와 같게 */
-var NOTES_TXT = "초등 초승달 전과 1.7.1 으로 바뀌었어요.\n\n[1.7.1] 12월 21일\n- 첫 화면: '바뀐 점' 옆 「의견·별점 남기기」를 누르면 어른이 셈 문제를 푼 뒤 구글 플레이에서 의견을 남길 수 있어요.\n- 밤섬놀이마당: 우물고누 컴퓨터는 쉬움·보통·어려움 세 단계예요. 모든 판을 미리 풀어 두었고, 가끔 실수하니 바르게 받아치면 이길 수 있어요.\n\n[1.7.0] 12월 21일\n- 새 앱 「밤섬놀이마당」: 땅따먹기·알까기·구슬치기·딱지치기·고누(우물고누·호박고누)를 컴퓨터(1~5단계)나 친구와 해요. 끌기나 누르기로 해요.\n- 첫 화면: 앱이 20개가 되었어요.\n- 새 기능 「귀요미들 집」: 앱에서 받은 별을 모아 월이·아리·대롱이의 집을 지어요. 대나무 숲에서 시작해 초가집·기와집을 거쳐 월궁까지 30단계예요. 이름 고르는 화면에서 집과 다음 단계를 볼 수 있어요. 지금까지 받은 별도 셈에 들어가요.\n\n[1.6.0] 12월 21일\n- 첫 화면: 버전 글자 옆 '바뀐 점'을 누르면 바뀐 내용을 볼 수 있어요.\n- 첫 화면: 시작 음악을 「다 괜찮아」 연주곡으로 바꾸고, 사용 설명에 음악 출처를 적었어요.\n- 우리의 소리를 찾아서: 바이올린·비올라·첼로·콘트라베이스·현악 합주·하프·클래식 기타·고토 소리를 진짜 녹음으로 바꿨어요. 통기타·밴조·시타르·샤미센·전기 기타·전기 베이스는 진짜 녹음을 대표 소리로 들려주고, 「진짜 소리 듣기」 칸을 넣었어요.\n- 월궁탑: 글과 맞지 않던 그림 12개를 바로잡았어요.\n\n[1.5.1] 12월 7일\n- 첫 화면: 시작 음악을 새 곡 「다 괜찮아」로 바꿨어요.\n- 월궁탑: 테이프·클램프처럼 끌어 옮기는 물체를 더 쉽게 잡아요. 물체 그림 어디를 눌러도 잡혀요.\n\n[1.5.0] 12월 3일\n- 칠판 목소리: 한국어 목소리가 안 나오면 '목소리 받기' 창이 떠요. 단추를 누르면 받는 화면이 바로 열리고, 돌아오면 소리를 시험해 봐요. (플레이스토어에서 앱을 업데이트하면 돼요)\n- 월궁탑: 동그라미 자르기에서 가위를 거꾸로 돌리면 잘리지 않아요.\n- 월궁탑: 풀칠하다 점선 밖에 묻어도 처음부터 다시 하지 않고, 칠한 데서 이어서 해요.\n- 월아산 실험실·하늘에서 세탁물이 내리면·첫 화면: 네모(□)로 깨져 보이던 그림을 바로잡았어요.\n- 첫 화면: 버전 옆의 엔진·준비 시간 표시를 뺐어요.\n";
+var NOTES_TXT = "초등 초승달 전과 1.7.2 으로 바뀌었어요.\n\n[1.7.2] 12월 23일\n- 이름 고르는 화면: 귀요미들 집을 위로 올리고 작게 줄여 칠판 한 화면에 다 보여요.\n- 밤섬놀이마당 소개: 고누는 우물고누 1~3단계·호박고누 1~5단계로 알려 줘요.\n\n[1.7.1] 12월 21일\n- 첫 화면: '바뀐 점' 옆 「의견·별점 남기기」를 누르면 어른이 셈 문제를 푼 뒤 구글 플레이에서 의견을 남길 수 있어요.\n- 밤섬놀이마당: 우물고누 컴퓨터는 쉬움·보통·어려움 세 단계예요. 모든 판을 미리 풀어 두었고, 가끔 실수하니 바르게 받아치면 이길 수 있어요.\n\n[1.7.0] 12월 21일\n- 새 앱 「밤섬놀이마당」: 땅따먹기·알까기·구슬치기·딱지치기·고누(우물고누·호박고누)를 컴퓨터(1~5단계)나 친구와 해요. 끌기나 누르기로 해요.\n- 첫 화면: 앱이 20개가 되었어요.\n- 새 기능 「귀요미들 집」: 앱에서 받은 별을 모아 월이·아리·대롱이의 집을 지어요. 대나무 숲에서 시작해 초가집·기와집을 거쳐 월궁까지 30단계예요. 이름 고르는 화면에서 집과 다음 단계를 볼 수 있어요. 지금까지 받은 별도 셈에 들어가요.\n\n[1.6.0] 12월 21일\n- 첫 화면: 버전 글자 옆 '바뀐 점'을 누르면 바뀐 내용을 볼 수 있어요.\n- 첫 화면: 시작 음악을 「다 괜찮아」 연주곡으로 바꾸고, 사용 설명에 음악 출처를 적었어요.\n- 우리의 소리를 찾아서: 바이올린·비올라·첼로·콘트라베이스·현악 합주·하프·클래식 기타·고토 소리를 진짜 녹음으로 바꿨어요. 통기타·밴조·시타르·샤미센·전기 기타·전기 베이스는 진짜 녹음을 대표 소리로 들려주고, 「진짜 소리 듣기」 칸을 넣었어요.\n- 월궁탑: 글과 맞지 않던 그림 12개를 바로잡았어요.\n\n[1.5.1] 12월 7일\n- 첫 화면: 시작 음악을 새 곡 「다 괜찮아」로 바꿨어요.\n- 월궁탑: 테이프·클램프처럼 끌어 옮기는 물체를 더 쉽게 잡아요. 물체 그림 어디를 눌러도 잡혀요.\n\n[1.5.0] 12월 3일\n- 칠판 목소리: 한국어 목소리가 안 나오면 '목소리 받기' 창이 떠요. 단추를 누르면 받는 화면이 바로 열리고, 돌아오면 소리를 시험해 봐요. (플레이스토어에서 앱을 업데이트하면 돼요)\n- 월궁탑: 동그라미 자르기에서 가위를 거꾸로 돌리면 잘리지 않아요.\n- 월궁탑: 풀칠하다 점선 밖에 묻어도 처음부터 다시 하지 않고, 칠한 데서 이어서 해요.\n- 월아산 실험실·하늘에서 세탁물이 내리면·첫 화면: 네모(□)로 깨져 보이던 그림을 바로잡았어요.\n- 첫 화면: 버전 옆의 엔진·준비 시간 표시를 뺐어요.\n";
 function showNotes() { document.getElementById('notestx').textContent = NOTES_TXT; document.getElementById('notesbox').classList.remove('hidden'); }
 function hideNotes() { document.getElementById('notesbox').classList.add('hidden'); }
 </script>
@@ -1149,16 +1161,19 @@ var GWI_LOCK = '<svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="tru
 // 이름 고르는 화면에 그 학생의 집을 보여 줘요
 function gwiDraw() {
   var box = document.getElementById('gwi'); if (!box) return;
-  var name = who(); if (!name) { box.innerHTML = ''; box.style.display = 'none'; return; }
+  var name = who(); if (!name) { box.innerHTML = ''; box.style.display = 'none'; try { document.getElementById('who').classList.remove('gwi-on'); } catch (e) {} return; }
   var o = gwiSeed(name), t = gwiTotal(o), n = gwiStage(t), esc = String(name).replace(/[<&"]/g, '');
-  var next = n < 30 ? '<figure class="gwi-f gwi-next"><div class="gwi-pic"><img src="' + gwiImg(n + 1) + '" alt=""><div class="gwi-lock">' + GWI_LOCK + '</div></div><figcaption><b>' + (n + 1) + '단계</b> · 별 ' + GWI_T[n] + '개면 열려요<br><small>앞으로 ' + (GWI_T[n] - t) + '개</small></figcaption></figure>'
+  var next0 = n < 30 ? '<figure class="gwi-f gwi-next"><div class="gwi-pic"><img src="' + gwiImg(n + 1) + '" alt=""><div class="gwi-lock">' + GWI_LOCK + '</div></div><figcaption><b>' + (n + 1) + '단계</b> · 별 ' + GWI_T[n] + '개면 열려요<br><small>앞으로 ' + (GWI_T[n] - t) + '개</small></figcaption></figure>'
     : '<figure class="gwi-f gwi-next gwi-done"><figcaption><b>월궁을 다 지었어요!</b><br><small>귀요미들이 고마워해요</small></figcaption></figure>';
   var p = n < 30 ? Math.round((t - GWI_T[n - 1]) / (GWI_T[n] - GWI_T[n - 1]) * 100) : 100;
-  box.style.display = '';
-  box.innerHTML = '<div class="gwi-h">' + esc + '의 귀요미들 집 <span>모은 별 ' + t + '개</span></div>'
-    + '<div class="gwi-row"><figure class="gwi-f"><div class="gwi-pic"><img src="' + gwiImg(n) + '" alt=""></div><figcaption><b>' + n + '단계</b> · ' + gwiName(n) + '</figcaption></figure>' + next + '</div>'
+  box.style.display = ''; try { document.getElementById('who').classList.add('gwi-on'); } catch (e) {}
+  var cur = '<figure class="gwi-f"><div class="gwi-pic"><img src="' + gwiImg(n) + '" alt=""></div></figure>';
+  var nx = n < 30 ? '<figure class="gwi-f gwi-next"><div class="gwi-pic"><img src="' + gwiImg(n + 1) + '" alt=""><div class="gwi-lock">' + GWI_LOCK + '</div></div></figure>'
+    : '<figure class="gwi-f gwi-done">월궁을 다 지었어요!</figure>';
+  box.innerHTML = cur + nx + '<div class="gwi-i"><div class="gwi-h">' + esc + '의 귀요미들 집</div>'
+    + '<div class="gwi-st"><b>' + n + '단계</b> ' + gwiName(n) + ' · 모은 별 ' + t + '개</div>'
     + '<div class="gwi-bar"><i style="width:' + p + '%"></i></div>'
-    + '<div class="gwi-s">앱에서 별을 받으면 집이 저절로 커져요. 별 셋을 받은 곳은 복습해도 조금 더 받아요.</div>';
+    + '<div class="gwi-nx">' + (n < 30 ? (n + 1) + '단계는 별 ' + GWI_T[n] + '개면 열려요 · <b>앞으로 ' + (GWI_T[n] - t) + '개</b>' : '귀요미들이 고마워해요') + '</div></div>';
 }
 // 앱을 열기 전에 지금까지 받은 별을 셈에 넣어 둬요
 { const __oa = openApp; openApp = function () { try { gwiSeed(who()); } catch (e) {} return __oa.apply(this, arguments); }; }
