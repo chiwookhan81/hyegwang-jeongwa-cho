@@ -2,7 +2,231 @@
 <html lang="ko">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<head><script>/* 1.4.1: 옛 판에서 저장해 둔 값의 이모지는 읽을 때만 그림 글자(F000번대)로 바꿔요 — 화면에서는 이모지를 찾지 않아요 */(function(){var L=window.__EMLEG="23f3,25b6,25c0,2615,2665,2668,26bd,26c4,26f0,26f7,2708,270f,2716,2728,27bf,1f303,1f304,1f305,1f309,1f30a,1f30c,1f330,1f331,1f332,1f333,1f336,1f337,1f338,1f33a,1f33c,1f33e,1f33f,1f341,1f343,1f344,1f347,1f348,1f349,1f34a,1f34e,1f34f,1f350,1f351,1f353,1f357,1f35a,1f360,1f372,1f375,1f389,1f38b,1f399,1f3a2,1f3a8,1f3ac,1f3ad,1f3b6,1f3b7,1f3c4,1f3d4,1f3d6,1f3d8,1f3d9,1f3db,1f3dd,1f3de,1f3e0,1f3e2,1f3ed,1f3ee,1f3ef,1f3fa,1f402,1f403,1f415,1f419,1f41a,1f41e,1f41f,1f420,1f434,1f438,1f449,1f44b,1f451,1f464,1f491,1f4a7,1f4bb,1f4cd,1f4d6,1f4da,1f4dc,1f4f1,1f501,1f507,1f50a,1f50e,1f525,1f52c,1f52d,1f573,1f5e3,1f5fa,1f5fb,1f5fc,1f5ff,1f642,1f680,1f682,1f689,1f697,1f6a2,1f6a3,1f6b6,1f6cd,1f6d5,1f6eb,1f6ec,1f6f6,1f7e0,1f7eb,1f957,1f963,1f96c,1f96e,1f980,1f981,1f986,1f987,1f98b,1f990,1f991,1f996,1f9a2,1f9aa,1f9c0,1f9c2,1f9c4,1f9c5,1f9ca,1fa93,1faa8,1fab7,1fad0,1fad9".split(",").map(function(k){return String.fromCodePoint.apply(null,k.split(".").map(function(h){return parseInt(h,16)}))});var R=null,IX=null;function mk(){IX={};var ks=[];L.forEach(function(k,j){IX[k]=j;ks.push(k)});ks.sort(function(a,b){return b.length-a.length});R=new RegExp('(?:'+ks.map(function(k){return Array.from(k).map(function(c){return c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+String.fromCharCode(65039)+'?'}).join('')}).join('|')+')','gu')}function cv(v){if(typeof v!=='string'||!/[\u2708\u270F\u2615\u2716\u2728\uD83C\uD83D\uD83E\u2665\u2668\u25B6\u26BD\u27BF\u25C0\u26C4\u26F0\u23F3\u26F7]/.test(v))return v;if(!R)mk();return v.replace(R,function(m){var j=IX[m.replace(/\uFE0F/g,'')];return j===undefined?m:String.fromCharCode(0xF000+j)})}try{var g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return cv(g.call(this,k))}}catch(e){}})();</script><script>/* 1.2.0 앱을 내리면(최소화) 소리를 멈춰요: 읽어 주기·녹음 목소리·효과음·반복 음악. 돌아오면 반복 음악만 다시 나와요 */(function(){if(window.__hubHide)return;window.__hubHide=1;var A=[];try{['AudioContext','webkitAudioContext'].forEach(function(n){var C=window[n];if(!C||C.__hubW)return;var W=function(a){var c=a===undefined?new C():new C(a);A.push(c);return c};W.prototype=C.prototype;W.__hubW=1;try{Object.setPrototypeOf(W,C)}catch(e){}window[n]=W})}catch(e){}var L=[];document.addEventListener('visibilitychange',function(){if(document.hidden){try{speechSynthesis.cancel()}catch(e){}try{if(typeof window.stopVoice==='function')window.stopVoice()}catch(e){}A.forEach(function(c){try{if(c.state==='running'){c.suspend();c.__hubS=1}}catch(e){}});Array.prototype.forEach.call(document.querySelectorAll('audio,video'),function(m){if(m.srcObject||m.paused)return;try{m.pause();if(m.loop)L.push(m)}catch(e){}})}else{A.forEach(function(c){try{if(c.__hubS){c.__hubS=0;c.resume()}}catch(e){}});L.splice(0).forEach(function(m){try{m.play()}catch(e){}})}})})();</script><script>/* 1.1.3 크롬 83 보충: flex 간격(gap)을 모르는 엔진(칠판)에서만 fix83.html을 읽어 간격을 메워요. 되돌릴 때는 fix83.html만 바꾸면 돼요 */(function(){function need(){var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));document.body.appendChild(d);var ok=d.scrollHeight===1;d.parentNode.removeChild(d);return !ok}function go(){try{if(!need())return;fetch((/\/apps\//.test(location.pathname)?'../':'')+'fix83.html').then(function(r){return r.ok?r.text():''}).then(function(t){var m=/<script type="text\/plain" id="gap83">([\s\S]*?)<\/script>/.exec(t);if(m&&m[1].trim())new Function(m[1])()}).catch(function(){})}catch(e){}}if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go()})();</script>
+<head><script>window.__DUBP=["bbgg","common"]</script><script>/* 2.0.0 더빙: 앱이 읽어 달라는 글을 녹음(월이·아리·선생님)에서 찾아 이어 틀어요. 녹음이 없는 문장만 기기 목소리로 읽어요.
+   녹음은 apps/voice-*.html에 따로 있고, 말할 대사만 그때그때 풀어요(칠판이 느려지지 않게). */
+(function () {
+  var W = typeof window === "undefined" ? {} : window, CFG = W.__DUBP || [], IX = Object.create(null), LENS = [], HAS = false, SUF = [];
+  // ── 글 고르게 하기: 띄어쓰기·부호·그림 글자를 빼고 단위를 우리말로 ──
+  var UN = { cm: '센티미터', mm: '밀리미터', km: '킬로미터', mL: '밀리리터', ml: '밀리리터', kg: '킬로그램', m: '미터', L: '리터', g: '그램', W: '와트' };
+  function units(t) {
+    t = String(t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[\u2460-\u2473]/g, function (c) { return ' ' + (c.charCodeAt(0) - 0x245F) + ' '; })
+      .replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/\s*(°C|℃|°)/g, ' 도 ').replace(/(\d)\s*%/g, '$1 퍼센트 ');
+    return t.replace(/(^|[^A-Za-z])(cm|mm|km|kg|mL|ml|g|L|m|W)(?=[^A-Za-z0-9자]|$)/g, function (_, a, u) { return a + ' ' + UN[u] + ' '; });
+  }
+  // 토막: 숫자 / 한글 / 영문
+  function toks(t) { return units(t).match(/\d+(?:\.\d+)?|[가-힣]+|[A-Za-z]+/g) || []; }
+  function canon(t) { return toks(t).join(''); }
+  // ── 숫자를 우리말로 ──
+  var DG = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  function four(n) { var o = [], u = ['천', '백', '십', '']; ('000' + n).slice(-4).split('').forEach(function (d, i) { d = +d; if (d) o.push((d === 1 && u[i] ? '' : DG[d]) + u[i]); }); return o; }
+  function numP(s) {
+    var p = String(s).split('.'), n = +p[0], o = [];
+    if (!n) o = ['영']; else {
+      var man = Math.floor(n / 1e4), r = n % 1e4;
+      if (man > 9999) return null;
+      if (man) { if (man === 1) o.push('만'); else { o = four(man); o[o.length - 1] += '만'; } }
+      if (r) o = o.concat(four(r));
+    }
+    if (p[1]) { o.push('점'); p[1].split('').forEach(function (d) { o.push(d === '0' ? '영' : DG[+d]); }); }
+    return o;
+  }
+  var NAT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+  function sino(s) { var o = numP(s); return o ? o.join('') : s; }
+  // ── 녹음 찾기: 글 한 덩이를 녹음 조각들로 남김없이 덮을 수 있을 때만 ──
+  function cover(t) { return cover1(t) || (/\d/.test(t) ? cover1(units(t).replace(/\d+(?:\.\d+)?/g, sino)) : null); }
+  function cover1(t) {
+    var tk = toks(t), s = tk.join(''), n = s.length; if (!n) return [];
+    if (n > 700) return null;
+    var B = {}, p = 0, at = {}; tk.forEach(function (x, i) { B[p] = 1; at[p] = i; p += x.length; }); B[n] = 1;
+    var best = new Array(n + 1).fill(null); best[0] = { c: 0, a: null, i: 0, last: '' };
+    for (var i = 0; i < n; i++) {
+      var b = best[i]; if (!b) continue;
+      var put = function (j, cost, list, last) { var c = b.c + cost; if (!best[j] || c < best[j].c) best[j] = { c: c, from: i, a: list, last: last }; };
+      if (B[i]) {
+        for (var k = LENS.length - 1; k >= 0; k--) {
+          var L = LENS[k]; if (i + L > n) continue;
+          var e = IX[s.substr(i, L)]; if (!e) continue;
+          if (!B[i + L] && !SUF.some(function (x) { return s.substr(i + L, x.length) === x; })) continue;
+          if (e.f === 'M' && b.last === 'N') continue;                                   // 사천 삼백 '오십 원' → 오십 + 원
+          if (e.f === 'U' && b.last !== 'N' && !(i === 0 && L === n)) continue;     // 단위는 숫자 뒤에서만
+          put(i + L, e.f === 'N' ? 1.01 : 1, [e], e.f);
+        }
+        var x = tk[at[i]];
+        if (/^\d/.test(x)) {
+          var e2 = i + x.length, nx = tk[at[i] + 1] || '', v = +x, u = nx.charAt(0);
+          if ((u === '개' || u === '장') && v >= 1 && v <= 10 && x.indexOf('.') < 0) {         // 3개 → 세 개
+            var q = IX[NAT[v] + u]; if (q && nx.length === 1) put(e2 + 1, 1.2, [q], '');
+          }
+          var ps = numP(x), es = ps && ps.map(function (y) { return IX[y]; });
+          if (es && es.every(Boolean)) put(e2, 1 + es.length * .05, es, 'N');
+          var w = numP(x); if (w) {                                                              // 10센티미터 → 녹음 '십 센티미터'처럼 통째로 읽은 것
+            var ws = w.join(''), rest = s.slice(e2);
+            for (var m = 0; m < LENS.length; m++) { var LL = LENS[m] - ws.length; if (LL < 1 || LL > rest.length) continue; var e3 = IX[ws + rest.substr(0, LL)]; if (e3 && B[e2 + LL]) put(e2 + LL, 1, [e3], e3.f); }
+          }
+        }
+      } else SUF.forEach(function (x) { if (s.substr(i, x.length) === x) put(i + x.length, 1, [IX[x]], ''); });
+    }
+    if (!best[n]) return null;
+    var out = [], z = n; while (z > 0) { out = best[z].a.concat(out); z = best[z].from; }
+    // '이·도·일' 같은 숫자 조각은 숫자를 읽을 때만: 숫자 묶음 뒤에 단위가 오거나, 글 전체가 숫자일 때
+    for (var g = 0; g < out.length; g++) if (out[g].f === 'N') {
+      var h = g; while (h < out.length && out[h].f === 'N') h++;
+      if (!(h < out.length && out[h].f === 'U') && !(g === 0 && h === out.length) && !/\d/.test(t)) return null;
+      g = h;
+    }
+    return out;
+  }
+  function sents(t) { return String(t).match(/[^.!?\n]*(?:\.(?=\d)[^.!?\n]*)*[.!?\n]*/g).filter(function (x) { return /[0-9A-Za-z가-힣]/.test(x); }); }
+  var MEMO = {}, MN = 0;
+  function plan(t) {
+    var k = String(t); if (MEMO[k]) return MEMO[k];
+    var w = cover(k), out;
+    if (w) out = [{ c: w }];
+    else {
+      out = [];
+      var push = function (o) { var l = out[out.length - 1]; if (o.t != null && l && l.t != null) l.t += ' ' + o.t; else if (o.c && l && l.c) l.c = l.c.concat(o.c); else out.push(o); };
+      sents(k).forEach(function (s) {
+        var c = cover(s); if (c) return push({ c: c });
+        // 문장이 길면 쉼표로 나눠서 모두 있을 때만
+        var ps = s.split(/[,:·]/), cs = ps.length > 1 && ps.map(cover);
+        if (cs && cs.every(Boolean)) push({ c: [].concat.apply([], cs) }); else push({ t: s });
+      });
+    }
+    if (++MN > 400) { MEMO = {}; MN = 0; } return MEMO[k] = out;
+  }
+  function has(t) { var p = plan(t); return p.length > 0 && p.every(function (x) { return x.c && x.c.length; }); }
+  function setPack(txt) {
+    var i = txt.indexOf('id="dub">'); if (i < 0) return; i += 9; var end = txt.indexOf('</scr' + 'ipt>', i);
+    while (i < end) {
+      var n = txt.indexOf('\n', i); if (n < 0 || n > end) n = end;
+      var a = txt.indexOf('\t', i); if (a < 0 || a > n) { i = n + 1; continue; }
+      var b = txt.indexOf('\t', a + 1), f = txt.slice(a + 1, b), e = { f: f, s: txt, a: b + 1, z: n };
+      txt.slice(i, a).split('|').forEach(function (k) { if (k && !IX[k]) { IX[k] = e; LENS[k.length] = 1; if (f === 'S') SUF.push(k); } });
+      i = n + 1;
+    }
+  }
+  function fin() { var l = []; for (var i = 1; i < LENS.length; i++) if (LENS[i]) l.push(i); LENS = l; HAS = l.length > 0; MEMO = {}; }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { canon: canon, toks: toks, cover: cover, plan: plan, has: has, setPack: setPack, fin: fin, sents: sents, sino: sino, IX: IX }; return; }
+
+  // ── 녹음 묶음 읽어 오기 (화면이 다 뜬 뒤, 또는 처음 말할 때) ──
+  var LP = null;
+  function base() { try { return /\/apps\/[^/]*$/.test(location.pathname) && location.protocol !== 'about:' ? '' : 'apps/'; } catch (e) { return 'apps/'; } }
+  function load() {
+    if (LP) return LP;
+    return LP = Promise.all(CFG.map(function (n) { return fetch(base() + 'voice-' + n + '.html').then(function (r) { if (!r.ok) throw 0; return r.text(); }).catch(function () { return ''; }); }))
+      .then(function (l) { l.forEach(setPack); fin(); });
+  }
+  if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', function () { setTimeout(load, 300); });
+
+  // ── 소리 내기 ──
+  var AC = null, CB = new Map();
+  function ac() { if (!AC) { try { AC = new (W.AudioContext || W.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state !== 'running' && AC.resume) { try { AC.resume().catch(function () {}); } catch (e) {} } return AC; }
+  addEventListener('pointerdown', function () { if (HAS || AC) ac(); }, true);
+  addEventListener('pagehide', function () { stopNow(); try { AC && AC.close(); } catch (e) {} AC = null; CB.clear(); });
+  function buf(e) {
+    if (CB.has(e)) { var p = CB.get(e); CB.delete(e); CB.set(e, p); return p; }
+    var s = atob(e.s.slice(e.a, e.z)), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    var q = new Promise(function (ok, no) { var r = ac().decodeAudioData(u.buffer, ok, no); if (r && r.catch) r.catch(no); });
+    CB.set(e, q); if (CB.size > 60) CB.delete(CB.keys().next().value); return q;
+  }
+  var S = W.speechSynthesis || null, U0 = W.SpeechSynthesisUtterance;
+  var nspeak = S && S.speak ? S.speak.bind(S) : null, ncancel = S && S.cancel ? S.cancel.bind(S) : null;
+  var NS = 0, Q = [], NOW = null, TOK = 0, SRC = [], CBS = [];
+  function state(on) { CBS.forEach(function (f) { try { f(on); } catch (e) {} }); }
+  function fire(u, type) {
+    if (!u) return;
+    try { if (typeof u.dispatchEvent === 'function') { u.dispatchEvent(new Event(type)); return; } } catch (e) {}
+    var ev = { type: type, target: u, utterance: u, charIndex: 0, elapsedTime: 0, name: '', error: 'interrupted' };
+    try { if (typeof u['on' + type] === 'function') u['on' + type](ev); } catch (e) { setTimeout(function () { throw e; }); }
+    ((u._ls && u._ls[type]) || []).slice().forEach(function (f) { try { f(ev); } catch (e) {} });
+  }
+  function clips(list, vol, tok) {
+    return Promise.all(list.map(buf)).then(function (bs) {
+      if (tok !== TOK) return;
+      var a = ac(), g = a.createGain(); g.gain.value = vol; g.connect(a.destination);
+      return new Promise(function (ok) {
+        var t = a.currentTime + .03, tot = 0;
+        bs.forEach(function (b, i) { var s = a.createBufferSource(); s.buffer = b; s.connect(g); s.start(t + tot); SRC.push(s); tot += b.duration; if (i === bs.length - 1) s.onended = ok; });
+        NOW && (NOW.stop = ok);
+        setTimeout(ok, tot * 1000 + 1500);     // 소리가 막혀 있어도 앱이 멈추지 않게
+      });
+    });
+  }
+  function tts(t, u, tok) {
+    if (!nspeak || !U0) return Promise.resolve();
+    try { if (W.AndroidTTS && W.AndroidTTS.state && W.AndroidTTS.state() === -1) return Promise.resolve(); } catch (e) {}   // 기기 목소리가 없으면 조용히 넘어가요
+    return new Promise(function (ok) {
+      try {
+        var v = new U0(t); v.lang = u.lang || 'ko-KR'; if (u.voice) v.voice = u.voice; v.rate = u.rate; v.pitch = u.pitch; v.volume = u.volume;
+        v.onend = ok; v.onerror = ok; NOW && (NOW.stop = ok); setTimeout(ok, 3000 + t.length * 400); nspeak(v);
+      } catch (e) { ok(); }
+    });
+  }
+  function run() {
+    if (NOW || !Q.length) return;
+    var it = NOW = Q.shift(), tok = TOK, u = it.u; state(true);
+    var wait = Promise.race([load(), new Promise(function (r) { setTimeout(r, 7000); })]);
+    wait.then(function () {
+      if (tok !== TOK) return;
+      fire(u, 'start');
+      var ps = HAS ? plan(u.text) : [{ t: String(u.text || '') }], vol = u.volume == null || isNaN(u.volume) ? 1 : +u.volume, p = Promise.resolve();
+      if (it.only) ps = ps.filter(function (x) { return x.c; });
+      LOG && LOG(u.text, ps);
+      ps.forEach(function (x) { p = p.then(function () { if (tok !== TOK) return; return x.c ? clips(x.c, vol, tok) : tts(x.t, u, tok); }); });
+      return p;
+    }).catch(function () {}).then(function () {
+      if (tok !== TOK) return; NOW = null; SRC = []; if (!Q.length) state(false); fire(u, 'end'); run();
+    });
+  }
+  var LOG = null;
+  function stopNow() {
+    TOK++; var l = (NOW ? [NOW] : []).concat(Q); NOW = null; Q = [];
+    SRC.forEach(function (s) { try { s.onended = null; s.stop(); } catch (e) {} }); SRC = [];
+    try { ncancel && ncancel(); } catch (e) {}
+    if (l.length) state(false);
+    l.forEach(function (i) { i.stop && i.stop(); fire(i.u, 'error'); });
+  }
+  function U(t) { this.text = t || ''; this.lang = 'ko-KR'; this.voice = null; this.rate = 1; this.pitch = 1; this.volume = 1; this.onstart = this.onend = this.onerror = null; this._ls = {}; }
+  U.prototype.addEventListener = function (t, f) { (this._ls[t] = this._ls[t] || []).push(f); };
+  U.prototype.removeEventListener = function () {};
+  var T = S || {};
+  try {
+    T.speak = function (u, only) { if (!u) return; NS++; Q.push({ u: u, only: only === 1 }); run(); };
+    T.cancel = stopNow;
+    Object.defineProperty(T, 'speaking', { configurable: true, get: function () { return !!NOW; }, set: function () {} });
+    Object.defineProperty(T, 'pending', { configurable: true, get: function () { return Q.length > 0; }, set: function () {} });
+    if (!S) { T.getVoices = function () { return []; }; T.addEventListener = T.removeEventListener = function () {}; T.onvoiceschanged = null; Object.defineProperty(W, 'speechSynthesis', { value: T, configurable: true, writable: true }); }
+    if (!U0) W.SpeechSynthesisUtterance = U;
+  } catch (e) {}
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stopNow(); });
+
+  // ── 글을 누르면 읽기 (읽는 단추가 없던 앱): 녹음이 있는 글만, 기기 목소리는 쓰지 않아요 ──
+  function lines(el, out, skip) {
+    out = out || [];
+    if (!el || el.nodeType !== 1 || /^(SCRIPT|STYLE|SVG|svg|INPUT|SELECT|TEXTAREA|AUDIO|VIDEO)$/.test(el.nodeName) || (el.hasAttribute && el.hasAttribute('data-noread'))) return out;
+    var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return out;
+    var cur = '', flush = function () { var x = cur.replace(/\s+/g, ' ').trim(); if (x && toks(x).length) out.push(x); cur = ''; };
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3) cur += n.nodeValue;
+      else if (n.nodeType === 1) {
+        if (n.nodeName === 'BR') { flush(); continue; }
+        if (n.classList.contains('emi') || (skip && n.matches(skip))) continue;
+        var d = getComputedStyle(n).display;
+        if (d === 'inline' && !n.querySelector('div,p,li,button')) cur += n.textContent; else { flush(); lines(n, out, skip); }
+      }
+    }
+    flush(); return out;
+  }
+  function read(list, more) {      // 녹음이 있는 줄만 골라 읽어요. more: 하던 말 뒤에 이어서
+    if (!more) T.cancel(); list = [].concat(list);
+    return load().then(function () {
+      var l = list.filter(has); if (!l.length) return false;
+      var u = new (W.SpeechSynthesisUtterance)(l.join('. ')); u.lang = 'ko-KR'; u.volume = 1; T.speak(u, 1); return true;
+    });
+  }
+  W.DUB = { has: has, plan: plan, load: load, read: read, lines: lines, stop: stopNow, on: function (f) { CBS.push(f); }, log: function (f) { LOG = f; }, get ready() { return HAS; }, get n() { return NS; }, get busy() { return !!NOW; } };
+})();
+</script><script>/* 1.4.1: 옛 판에서 저장해 둔 값의 이모지는 읽을 때만 그림 글자(F000번대)로 바꿔요 — 화면에서는 이모지를 찾지 않아요 */(function(){var L=window.__EMLEG="23f3,25b6,25c0,2615,2665,2668,26bd,26c4,26f0,26f7,2708,270f,2716,2728,27bf,1f303,1f304,1f305,1f309,1f30a,1f30c,1f330,1f331,1f332,1f333,1f336,1f337,1f338,1f33a,1f33c,1f33e,1f33f,1f341,1f343,1f344,1f347,1f348,1f349,1f34a,1f34e,1f34f,1f350,1f351,1f353,1f357,1f35a,1f360,1f372,1f375,1f389,1f38b,1f399,1f3a2,1f3a8,1f3ac,1f3ad,1f3b6,1f3b7,1f3c4,1f3d4,1f3d6,1f3d8,1f3d9,1f3db,1f3dd,1f3de,1f3e0,1f3e2,1f3ed,1f3ee,1f3ef,1f3fa,1f402,1f403,1f415,1f419,1f41a,1f41e,1f41f,1f420,1f434,1f438,1f449,1f44b,1f451,1f464,1f491,1f4a7,1f4bb,1f4cd,1f4d6,1f4da,1f4dc,1f4f1,1f501,1f507,1f50a,1f50e,1f525,1f52c,1f52d,1f573,1f5e3,1f5fa,1f5fb,1f5fc,1f5ff,1f642,1f680,1f682,1f689,1f697,1f6a2,1f6a3,1f6b6,1f6cd,1f6d5,1f6eb,1f6ec,1f6f6,1f7e0,1f7eb,1f957,1f963,1f96c,1f96e,1f980,1f981,1f986,1f987,1f98b,1f990,1f991,1f996,1f9a2,1f9aa,1f9c0,1f9c2,1f9c4,1f9c5,1f9ca,1fa93,1faa8,1fab7,1fad0,1fad9".split(",").map(function(k){return String.fromCodePoint.apply(null,k.split(".").map(function(h){return parseInt(h,16)}))});var R=null,IX=null;function mk(){IX={};var ks=[];L.forEach(function(k,j){IX[k]=j;ks.push(k)});ks.sort(function(a,b){return b.length-a.length});R=new RegExp('(?:'+ks.map(function(k){return Array.from(k).map(function(c){return c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+String.fromCharCode(65039)+'?'}).join('')}).join('|')+')','gu')}function cv(v){if(typeof v!=='string'||!/[\u2708\u270F\u2615\u2716\u2728\uD83C\uD83D\uD83E\u2665\u2668\u25B6\u26BD\u27BF\u25C0\u26C4\u26F0\u23F3\u26F7]/.test(v))return v;if(!R)mk();return v.replace(R,function(m){var j=IX[m.replace(/\uFE0F/g,'')];return j===undefined?m:String.fromCharCode(0xF000+j)})}try{var g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){return cv(g.call(this,k))}}catch(e){}})();</script><script>/* 1.2.0 앱을 내리면(최소화) 소리를 멈춰요: 읽어 주기·녹음 목소리·효과음·반복 음악. 돌아오면 반복 음악만 다시 나와요 */(function(){if(window.__hubHide)return;window.__hubHide=1;var A=[];try{['AudioContext','webkitAudioContext'].forEach(function(n){var C=window[n];if(!C||C.__hubW)return;var W=function(a){var c=a===undefined?new C():new C(a);A.push(c);return c};W.prototype=C.prototype;W.__hubW=1;try{Object.setPrototypeOf(W,C)}catch(e){}window[n]=W})}catch(e){}var L=[];document.addEventListener('visibilitychange',function(){if(document.hidden){try{speechSynthesis.cancel()}catch(e){}try{if(typeof window.stopVoice==='function')window.stopVoice()}catch(e){}A.forEach(function(c){try{if(c.state==='running'){c.suspend();c.__hubS=1}}catch(e){}});Array.prototype.forEach.call(document.querySelectorAll('audio,video'),function(m){if(m.srcObject||m.paused)return;try{m.pause();if(m.loop)L.push(m)}catch(e){}})}else{A.forEach(function(c){try{if(c.__hubS){c.__hubS=0;c.resume()}}catch(e){}});L.splice(0).forEach(function(m){try{m.play()}catch(e){}})}})})();</script><script>/* 1.1.3 크롬 83 보충: flex 간격(gap)을 모르는 엔진(칠판)에서만 fix83.html을 읽어 간격을 메워요. 되돌릴 때는 fix83.html만 바꾸면 돼요 */(function(){function need(){var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));document.body.appendChild(d);var ok=d.scrollHeight===1;d.parentNode.removeChild(d);return !ok}function go(){try{if(!need())return;fetch((/\/apps\//.test(location.pathname)?'../':'')+'fix83.html').then(function(r){return r.ok?r.text():''}).then(function(t){var m=/<script type="text\/plain" id="gap83">([\s\S]*?)<\/script>/.exec(t);if(m&&m[1].trim())new Function(m[1])()}).catch(function(){})}catch(e){}}if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go()})();</script>
 <script>/* 칠판 끌기 고침 (2026-11-24): 누른 자리가 다시 그려져 사라져도 끌기가 끊기지 않게 이어 줘요 */
 (function(){if(window.__dragFix)return;window.__dragFix=1;var C=null;
 function fw(e){var t=e.currentTarget;if(t.isConnected||!C||C.n!==t)return;var h=null;for(var i=0;i<C.a.length;i++)if(C.a[i].isConnected){h=C.a[i];break}h=h||document.body;try{h.dispatchEvent(new PointerEvent(e.type,e))}catch(x){}if(e.type!=='pointermove')off()}
@@ -459,7 +683,7 @@ function ttsLine(t) {
       u.lang = 'ko-KR'; if (VOICE) u.voice = VOICE;
       const nat = VOICE && voiceScore(VOICE) >= 30; u.rate = nat ? 1 : .92; u.pitch = nat ? 1 : 1.08;
       let done = false; const fin = () => { if (!done) { done = true; res(); } };
-      u.onend = fin; u.onerror = fin; setTimeout(fin, 1500 + t.length * 260);
+      u.onend = fin; u.onerror = fin; setTimeout(fin, 9000 + t.length * 450);
       speechSynthesis.speak(u);
     } catch (e) { res(); }
   });
