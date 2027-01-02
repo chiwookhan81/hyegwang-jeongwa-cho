@@ -545,7 +545,7 @@ document.addEventListener('pointerup',function(e){if(C&&C.n.isConnected)off()},t
     <button class="go" onclick="startTap(event)" aria-label="시작하기"></button>
   </div>
   <button id="introst" style="display:none" onclick="event.stopPropagation();showIntro(true)"> 캐릭터 소개 영상</button>
-  <div id="verst">버전 2.0.0 <button id="chgb" onclick="event.stopPropagation();showNotes()">바뀐 점</button><button id="rvb" onclick="event.stopPropagation();rvOpen()">의견·별점 남기기</button></div>
+  <div id="verst">버전 2.0.1 <button id="chgb" onclick="event.stopPropagation();showNotes()">바뀐 점</button><button id="rvb" onclick="event.stopPropagation();rvOpen()">의견·별점 남기기</button></div>
 
   <div id="tapmus" class="hidden"> 화면을 누르면 음악이 나와요</div>
 </section>
@@ -1328,7 +1328,7 @@ try { var gd = document.getElementById("guide"); if (gd && !gd.classList.contain
 </script>
 <script>/* 1.5.0 CSS 꾸밈 글자(::before/::after)는 그림 장치가 못 바꿔 □로 보였어요 — 같은 그림을 배경으로 넣어요 */(function(){var L=[['.hero::before, .hero::after','\ue0a7']];function go(n){var f=window.__EMI;if(!f){if(n<40)setTimeout(function(){go(n+1)},250);return}var t="";for(var i=0;i<L.length;i++){var im=f(L[i][1]);if(im)t+=L[i][0]+"{background-image:url(\""+im.src+"\")}"}var st=document.createElement("style");st.textContent=t;(document.head||document.documentElement).appendChild(st)}if(document.readyState==="loading")addEventListener("DOMContentLoaded",function(){go(0)});else go(0)})();</script><div id="notesbox" class="hidden" onclick="event.stopPropagation();if(event.target===this)hideNotes()"><div class="nb"><div class="nh"><b>바뀐 점</b><button class="btn2" onclick="hideNotes()" aria-label="닫기">닫기</button></div><pre id="notestx"></pre></div></div>
 <script>/* 1.6.0: 바뀐 점 — 패치마다 notes.txt와 같게 */
-var NOTES_TXT = "초등 초승달 전과 2.0.0 으로 바뀌었어요.\n\n[2.0.0] 12월 29일\n- 목소리: 사람이 직접 녹음한 목소리를 넣기 시작했어요. 칠판에 한국어 목소리가 없어도 이 목소리는 나와요. 아직 녹음이 없는 말은 기기 목소리로 읽어요.\n- 첫 화면·세탁학개론·월이의 도예공방·밤섬크래프트·우리의 소리를 찾아서: 글이나 그림 카드를 누르면 읽어 줘요. 옷 개는 순서와 그릇 만드는 순서는 저절로 읽어 줘요.\n- 새 목소리까지 함께 받아서 이번에는 내려받는 시간이 길어요. 와이파이에서 받아 주세요.\n\n[1.7.3] 12월 24일\n- 귀요미들 집을 누르면 지금 집을 크게 볼 수 있고, 내려 보면 지난 단계 집들도 볼 수 있어요.\n\n[1.7.2] 12월 23일\n- 이름 고르는 화면: 귀요미들 집을 위로 올리고 작게 줄여 칠판 한 화면에 다 보여요.\n- 밤섬놀이마당 소개: 고누는 우물고누 1~3단계·호박고누 1~5단계로 알려 줘요.\n";
+var NOTES_TXT = "초등 초승달 전과 2.0.1 로 바뀌었어요.\n\n[2.0.1] 12월 31일\n- 월이의 도예공방: 흙판을 겹쳐 두거나 그릇에 씌울 때 신문지 대신 헝겊을 쓰도록 글·그림·목소리를 바꿨어요.\n\n[2.0.0] 12월 29일\n- 목소리: 사람이 직접 녹음한 목소리를 넣기 시작했어요. 칠판에 한국어 목소리가 없어도 이 목소리는 나와요. 아직 녹음이 없는 말은 기기 목소리로 읽어요.\n- 첫 화면·세탁학개론·월이의 도예공방·밤섬크래프트·우리의 소리를 찾아서: 글이나 그림 카드를 누르면 읽어 줘요. 옷 개는 순서와 그릇 만드는 순서는 저절로 읽어 줘요.\n- 새 목소리까지 함께 받아서 이번에는 내려받는 시간이 길어요. 와이파이에서 받아 주세요.\n\n[1.7.3] 12월 24일\n- 귀요미들 집을 누르면 지금 집을 크게 볼 수 있고, 내려 보면 지난 단계 집들도 볼 수 있어요.\n";
 function showNotes() { document.getElementById('notestx').textContent = NOTES_TXT; document.getElementById('notesbox').classList.remove('hidden'); }
 function hideNotes() { document.getElementById('notesbox').classList.add('hidden'); }
 </script>
